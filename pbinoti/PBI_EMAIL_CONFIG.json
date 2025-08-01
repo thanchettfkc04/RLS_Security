@@ -1,0 +1,14 @@
+[
+    {
+        "report_link": "/powerbi/SANBOX/Dashboard/KHDN-sanbox/TEST_robotic/TEST_ROBOTIC_KHDN.DSH.002-FD.daily.report",
+        "email": "/powerbi/KHDN/Dashboard/Backup-live/KHDN.DSH.001-Daily.report_test_lastest",
+        "body": "/powerbi/SANBOX/Dashboard/KHDN-sanbox/Tracking_table",
+        "filter": object,
+        "slicer": int,
+        "status": int,
+        "height": int,
+        "width": int,
+        "subject": object,
+        "run_time": object
+    }
+]

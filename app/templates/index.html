@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RLS Security WebApp</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-shield-alt"></i> Power BI Management System</h1>
+            <p>Comprehensive Power BI Management Tools</p>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" onclick="switchFunction('rls-security')">
+                <i class="fas fa-shield-alt"></i>
+                <span>PBI RLS Security</span>
+            </a>
+            <a href="#" class="nav-item" onclick="switchFunction('auto-email')">
+                <i class="fas fa-envelope"></i>
+                <span>PBI Auto Send Email</span>
+            </a>
+        </nav>
+
+        <!-- RLS Security Function -->
+        <div id="rls-security-function" class="function-content">
+
+        <div class="status-section">
+            <div class="status-card">
+                <h3><i class="fas fa-info-circle"></i> System Status</h3>
+                <div id="status-content">Checking...</div>
+                <button onclick="checkStatus()" class="btn btn-secondary">
+                    <i class="fas fa-sync-alt"></i> Refresh Status
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2><i class="fas fa-cog"></i> Configuration</h2>
+                <div id="config-content">Loading configuration...</div>
+                <div class="config-actions">
+                    <button onclick="loadConfig()" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh Config
+                    </button>
+                    <button onclick="showUploadForm()" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Upload New Config
+                    </button>
+                </div>
+                
+                <div id="upload-section" class="upload-section" style="display: none;">
+                    <h3><i class="fas fa-file-upload"></i> Upload Configuration File</h3>
+                    <p>Upload a new PBI_CONFIG.xlsx file to update the configuration</p>
+                    
+                    <form id="upload-form" class="upload-form" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="config-file">Select Excel File:</label>
+                            <input type="file" id="config-file" name="file" accept=".xlsx,.xls" required class="form-input">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-upload"></i> Upload & Reload
+                            </button>
+                            <button type="button" onclick="hideUploadForm()" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="upload-result" class="result-box"></div>
+                </div>
+            </div>
+
+            <div class="card" id="login-card">
+                <div id="login-form-section">
+                    <h2><i class="fas fa-sign-in-alt"></i> Login Configuration</h2>
+                    <p>Enter your Power BI Report Server credentials</p>
+                    
+                    <form id="login-form" class="login-form">
+                        <div class="form-group">
+                            <label for="server-url">Report Server URL:</label>
+                            <input type="url" id="server-url" name="server_url" required 
+                                   placeholder="https://your-server/reports" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="username">Username:</label>
+                            <input type="text" id="username" name="username" required 
+                                   placeholder="domain\username" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" required 
+                                   placeholder="Enter your password" class="form-input">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-sign-in-alt"></i> Login & Test Connection
+                            </button>
+                            <button type="button" onclick="clearLoginForm()" class="btn btn-secondary">
+                                <i class="fas fa-eraser"></i> Clear
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="login-result" class="result-box"></div>
+                </div>
+                
+                <div id="logged-in-section" class="logged-in-section" style="display: none;">
+                    <h2><i class="fas fa-user-check"></i> Login Status</h2>
+                    <div id="current-credentials"></div>
+                    <div class="logout-actions">
+                        <button onclick="logout()" class="btn btn-danger">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                        <button onclick="showLoginForm()" class="btn btn-secondary">
+                            <i class="fas fa-edit"></i> Change Credentials
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-play"></i> Process Reports</h2>
+                <p>Select mode and process your reports</p>
+                
+                <div class="mode-selector">
+                    <label class="radio-label">
+                        <input type="radio" name="mode" value="security" checked>
+                        <span class="radio-custom"></span>
+                        <i class="fas fa-user-shield"></i> Security Permissions
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="mode" value="rls">
+                        <span class="radio-custom"></span>
+                        <i class="fas fa-filter"></i> Row Level Security (RLS)
+                    </label>
+                </div>
+
+                <button onclick="processReports()" class="btn btn-success">
+                    <i class="fas fa-play"></i> Start Processing
+                </button>
+                
+                <div id="process-result" class="result-box"></div>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="card">
+                <h2><i class="fas fa-list"></i> Processing Results</h2>
+                <div id="results-content">
+                    <p class="text-muted">No results yet. Start processing to see results here.</p>
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+        <!-- Auto Email Function -->
+        <div id="auto-email-function" class="function-content" style="display: none;">
+            <!-- Email Configuration Section -->
+            <div class="card">
+                <h2><i class="fas fa-cog"></i> Email Configuration</h2>
+                <p>Configure email settings and SMTP server</p>
+                
+                <div class="email-config-section">
+                    <div class="form-group">
+                        <label for="smtp-server">SMTP Server:</label>
+                        <input type="text" id="smtp-server" name="smtp_server" 
+                               placeholder="smtp.gmail.com" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="smtp-port">SMTP Port:</label>
+                        <input type="number" id="smtp-port" name="smtp_port" 
+                               placeholder="587" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="smtp-user">SMTP Username:</label>
+                        <input type="email" id="smtp-user" name="smtp_user" 
+                               placeholder="your-email@gmail.com" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="smtp-password">SMTP Password:</label>
+                        <input type="password" id="smtp-password" name="smtp_password" 
+                               placeholder="Enter SMTP password" class="form-input">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button onclick="testEmailConfig()" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Test Email Connection
+                        </button>
+                        <button onclick="saveEmailConfig()" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Configuration
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="email-config-result" class="result-box"></div>
+            </div>
+
+            <!-- Report Configuration Section -->
+            <div class="card">
+                <h2><i class="fas fa-file-alt"></i> Report Configuration</h2>
+                <p>Configure Power BI reports for automatic email sending</p>
+                
+                <div class="report-config-actions">
+                    <button onclick="showReportConfigForm()" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add New Report
+                    </button>
+                    <button onclick="loadReportConfigs()" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh Reports
+                    </button>
+                </div>
+                
+                <div id="report-configs-content">
+                    <p class="text-muted">No reports configured yet. Add your first report to get started.</p>
+                </div>
+                
+                <!-- Add Report Form -->
+                <div id="add-report-section" class="add-report-section" style="display: none;">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Report</h3>
+                    
+                    <form id="add-report-form" class="report-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-code">Report Code:</label>
+                                <input type="text" id="report-code" name="report_code" required 
+                                       placeholder="REPORT_001" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="report-link">Report Link:</label>
+                                <input type="text" id="report-link" name="report_link" required 
+                                       placeholder="/powerbi/reports/..." class="form-input">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-emails">Email Recipients:</label>
+                                <input type="text" id="report-emails" name="report_emails" required 
+                                       placeholder="email1@domain.com, email2@domain.com" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="report-subject">Email Subject:</label>
+                                <input type="text" id="report-subject" name="report_subject" required 
+                                       placeholder="Daily Report" class="form-input">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="report-body">Email Body:</label>
+                            <textarea id="report-body" name="report_body" rows="3" 
+                                      placeholder="Please find attached the daily report..." class="form-input"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-filter">Report Filter:</label>
+                                <input type="text" id="report-filter" name="report_filter" 
+                                       placeholder="Filter conditions" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="report-slicer">Enable Slicer:</label>
+                                <select id="report-slicer" name="report_slicer" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-width">Report Width:</label>
+                                <input type="number" id="report-width" name="report_width" 
+                                       value="1200" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="report-height">Report Height:</label>
+                                <input type="number" id="report-height" name="report_height" 
+                                       value="800" class="form-input">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-run-time">Run Time (HH:MM):</label>
+                                <input type="time" id="report-run-time" name="report_run_time" 
+                                       value="09:00" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="report-status">Status:</label>
+                                <select id="report-status" name="report_status" class="form-input">
+                                    <option value="0">Inactive</option>
+                                    <option value="1">Active</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Save Report
+                            </button>
+                            <button type="button" onclick="hideReportConfigForm()" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="add-report-result" class="result-box"></div>
+                </div>
+            </div>
+
+            <!-- Manual Execution Section -->
+            <div class="card">
+                <h2><i class="fas fa-play"></i> Manual Execution</h2>
+                <p>Manually trigger email sending for configured reports</p>
+                
+                <div class="manual-execution-actions">
+                    <button onclick="sendAllReports()" class="btn btn-success">
+                        <i class="fas fa-paper-plane"></i> Send All Active Reports
+                    </button>
+                    <button onclick="sendTestEmail()" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i> Send Test Email
+                    </button>
+                </div>
+                
+                <div id="manual-execution-result" class="result-box"></div>
+            </div>
+
+            <!-- Execution History Section -->
+            <div class="card">
+                <h2><i class="fas fa-history"></i> Execution History</h2>
+                <p>View recent email sending history and logs</p>
+                
+                <div id="execution-history-content">
+                    <p class="text-muted">No execution history available.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html> 
