@@ -1,0 +1,62 @@
+2025-08-04 03:38:34 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:38:45 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:49:39 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:53:15 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:53:26 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:53:29 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:53:30 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:58:03 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:58:10 - INFO - ACTIVITY: session_deleted - lpb\hungnv17 - logout
+2025-08-04 03:58:39 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:58:40 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:59:03 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 03:59:03 - INFO - ACTIVITY: security_operation - system - start_security_assignment
+2025-08-04 03:59:06 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:14:39 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:14:52 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:14:52 - INFO - ACTIVITY: security_operation - system - start_security_assignment
+2025-08-04 04:14:52 - INFO - ACTIVITY: processing_completed - lpb\hungnv17 - process_security
+2025-08-04 04:15:06 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:15:07 - INFO - ACTIVITY: processing_completed - lpb\hungnv17 - process_rls
+2025-08-04 04:15:10 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:15:10 - INFO - ACTIVITY: security_operation - system - start_security_assignment
+2025-08-04 04:15:11 - INFO - ACTIVITY: processing_completed - lpb\hungnv17 - process_security
+2025-08-04 04:40:33 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:40:40 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:40:40 - INFO - ACTIVITY: security_operation - system - start_security_assignment
+2025-08-04 04:40:40 - INFO - ACTIVITY: processing_completed - lpb\hungnv17 - process_security
+2025-08-04 04:58:45 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:58:51 - INFO - ACTIVITY: processing_history_cleared - web_interface - clear_all_history
+2025-08-04 04:59:01 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:59:03 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 04:59:04 - INFO - ACTIVITY: security_operation - system - start_security_assignment
+2025-08-04 04:59:04 - INFO - ACTIVITY: processing_completed - lpb\hungnv17 - process_security
+2025-08-04 06:51:49 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 06:59:35 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 06:59:35 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 06:59:43 - INFO - ACTIVITY: file_uploaded - lpb\hungnv17 - upload_file
+2025-08-04 07:00:15 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 07:00:20 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 07:01:13 - app.config - INFO - File name is...PBI.env
+2025-08-04 07:01:13 - app.config - INFO - Base path is.../root/RLS_Security
+2025-08-04 07:01:13 - app.config - INFO - Full file path is.../root/RLS_Security/PBI.env
+2025-08-04 07:01:13 - app.config - INFO - File name is...PBI_CONFIG.xlsx
+2025-08-04 07:01:13 - app.config - INFO - Base path is.../root/RLS_Security
+2025-08-04 07:01:13 - app.config - INFO - Full file path is.../root/RLS_Security/PBI_CONFIG.xlsx
+2025-08-04 07:01:13 - app.config - INFO - File name is...PBI_CONFIG_TEMP.xlsx
+2025-08-04 07:01:13 - app.config - INFO - Base path is.../root/RLS_Security
+2025-08-04 07:01:13 - app.config - INFO - Full file path is.../root/RLS_Security/PBI_CONFIG_TEMP.xlsx
+2025-08-04 07:01:13 - app.config - INFO - Config file exists: True
+2025-08-04 07:01:13 - app.config - INFO - Temp file path: /root/RLS_Security/PBI_CONFIG_TEMP.xlsx
+2025-08-04 07:01:13 - app.config - INFO - Environment file exists: True
+2025-08-04 07:01:13 - app.core.powerbi_service - INFO - Security sheet loaded: 6 records
+2025-08-04 07:01:13 - app.core.powerbi_service - INFO - RLS sheet loaded: 5 records
+2025-08-04 07:01:13 - app.core.powerbi_service - INFO - Configuration Excel loaded successfully
+2025-08-04 07:01:23 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 07:11:50 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 07:12:00 - INFO - ACTIVITY: file_uploaded - lpb\hungnv17 - upload_file
+2025-08-04 07:12:19 - INFO - ACTIVITY: processing_record_deleted - web_interface - delete_record
+2025-08-04 07:12:23 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 07:12:23 - INFO - ACTIVITY: processing_completed - lpb\hungnv17 - process_rls
+2025-08-04 07:27:22 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login
+2025-08-04 07:30:29 - INFO - ACTIVITY: session_created - lpb\hungnv17 - login

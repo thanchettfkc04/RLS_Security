@@ -1,0 +1,31 @@
+[
+  {
+    "id": "proc_1754291543_rls",
+    "mode": "rls",
+    "start_time": 1754291543.0343509,
+    "start_datetime": "2025-08-04T14:12:23.034351+07:00",
+    "processing_log": [
+      "=== TEST_ROBOTIC_KHDN ===",
+      "Status: Success",
+      "Item ID: 60f888d7-a8e3-475f-8191-52f604795182",
+      "Path: /SANBOX/Dashboard/KHDN-sanbox/TEST_robotic/TEST_ROBOTIC_KHDN.DSH.002-FD.daily.report",
+      "Starting RLS assignment for report: TEST_ROBOTIC_KHDN",
+      "Fetching RLS configuration from: https://pbi.lpbank.com.vn/reports/api/v2.0/PowerBIReports(60f888d7-a8e3-475f-8191-52f604795182)/DataModelRoles",
+      "Retrieved 7 RLS roles and 4 existing assignments",
+      "Processing 4 users for RLS assignments",
+      "Submitting updated RLS assignments to server...",
+      "RLS updated successfully!",
+      "",
+      "=== PROCESSING SUMMARY ===",
+      "Total reports: 1",
+      "Successful: 1",
+      "Errors: 0",
+      "Completed at: 2025-08-04 14:12:23"
+    ],
+    "success_count": 1,
+    "error_count": 0,
+    "total_count": 1,
+    "user": "lpb\\hungnv17",
+    "status": "completed"
+  }
+]

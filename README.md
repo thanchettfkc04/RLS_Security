@@ -39,11 +39,34 @@ RLS_Security/
 
 ## Installation
 
+### For CentOS 8 / RHEL 8 (Recommended)
+
+1. **Clone or download the project**
+
+2. **Run the installation script**:
+   ```bash
+   chmod +x install_centos8.sh
+   ./install_centos8.sh
+   ```
+
+3. **Or install manually**:
+   ```bash
+   # Install system dependencies
+   sudo dnf install -y python3.11 python3.11-pip python3.11-devel gcc
+   sudo dnf install -y redhat-rpm-config python3-devel gcc-c++ libffi-devel openssl-devel libjpeg-devel zlib-devel
+   
+   # Install Python dependencies
+   python3.11 -m pip install --upgrade pip
+   python3.11 -m pip install -r requirements.txt
+   ```
+
+### For Other Linux Distributions
+
 1. **Clone or download the project**
 
 2. **Install dependencies**:
    ```bash
-   pip install -r requirements.txt
+   pip3 install -r requirements.txt
    ```
 
 3. **Create environment file** (`PBI.env`):
@@ -97,12 +120,12 @@ RLS_Security/
 
 **Option 1: Using the startup script (Recommended)**
 ```bash
-python run_webapp.py
+python3.11 run_webapp.py
 ```
 
 **Option 2: Using uvicorn directly**
 ```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+python3.11 -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 **Access the web interface**:

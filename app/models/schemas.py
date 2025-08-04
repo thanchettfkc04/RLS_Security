@@ -28,6 +28,8 @@ class ProcessResponse(BaseModel):
     success: bool
     message: str
     details: Optional[List[Dict[str, Any]]] = None
+    record_id: Optional[str] = None
+    processing_log: Optional[List[str]] = None
 
 class LoginRequest(BaseModel):
     server_url: str
@@ -37,6 +39,8 @@ class LoginRequest(BaseModel):
 class LoginResponse(BaseModel):
     success: bool
     message: str
+    session_id: Optional[str] = None
+    session_info: Optional[Dict[str, Any]] = None
 
 class UploadResponse(BaseModel):
     success: bool
@@ -97,4 +101,7 @@ class DashboardMetadata(BaseModel):
     modified_date: str
     size: int
     created_by: str
-    modified_by: str 
+    modified_by: str
+
+class SessionRestoreRequest(BaseModel):
+    session_id: str 

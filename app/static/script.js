@@ -1,20 +1,46 @@
 // Global variables
 let currentResults = [];
 let currentCredentials = null; // Store current login credentials
+let currentSessionId = null; // Store current session ID
 
 // Initialize the page
 document.addEventListener('DOMContentLoaded', function() {
-    checkStatus();
-    loadConfig();
-    setupLoginForm();
-    setupUploadForm();
-    
-    // Set default function to RLS Security
-    switchFunction('rls-security');
+    try {
+        // Initialize basic functions first
+        setupLoginForm();
+        setupUploadForm();
+        
+        // Try to restore session from localStorage (with error handling)
+        restoreSessionFromStorage().then(sessionRestored => {
+            if (sessionRestored) {
+                // If session restored, show authenticated content
+                showAuthenticatedContent();
+            } else {
+                // If no session, show login page
+                showLoginPage();
+            }
+        }).catch(error => {
+            console.error('Session restore failed:', error);
+            showLoginPage();
+        });
+        
+        // Set default function to Login
+        switchFunction('login');
+    } catch (error) {
+        console.error('Page initialization failed:', error);
+        showLoginPage();
+    }
 });
 
 // Switch between functions
 function switchFunction(functionName) {
+    // Check if user is authenticated for protected functions
+    if (functionName !== 'login' && !currentCredentials) {
+        showNotification('Please login first to access this feature', 'warning');
+        switchFunction('login');
+        return;
+    }
+    
     // Hide all function contents
     const functionContents = document.querySelectorAll('.function-content');
     functionContents.forEach(content => {
@@ -28,38 +54,112 @@ function switchFunction(functionName) {
     });
     
     // Show selected function and activate nav item
-    if (functionName === 'rls-security') {
+    if (functionName === 'login') {
+        document.getElementById('login-function').style.display = 'block';
+        document.querySelector('.nav-item[onclick*="login"]').classList.add('active');
+    } else if (functionName === 'rls-security') {
         document.getElementById('rls-security-function').style.display = 'block';
         document.querySelector('.nav-item[onclick*="rls-security"]').classList.add('active');
+        // Load status and config when switching to RLS Security
+        checkStatus();
+        loadConfig();
+        // Load processing history
+        loadProcessingHistory();
     } else if (functionName === 'auto-email') {
         document.getElementById('auto-email-function').style.display = 'block';
         document.querySelector('.nav-item[onclick*="auto-email"]').classList.add('active');
         // Initialize Auto Email functions when switching to this tab
         initializeAutoEmail();
+    } else if (functionName === 'logs') {
+        document.getElementById('logs-function').style.display = 'block';
+        document.querySelector('.nav-item[onclick*="logs"]').classList.add('active');
+        // Initialize Logs functions when switching to this tab
+        initializeLogs();
     }
+}
+
+// Show authenticated content (when user is logged in)
+function showAuthenticatedContent() {
+    // Show all navigation items except login
+    document.getElementById('rls-security-nav').style.display = 'block';
+    document.getElementById('auto-email-nav').style.display = 'block';
+    document.getElementById('logs-nav').style.display = 'block';
+    
+    // Update login status
+    updateLoginStatus();
+    
+    // Switch to RLS Security by default
+    switchFunction('rls-security');
+}
+
+// Show login page (when user is not logged in)
+function showLoginPage() {
+    // Hide all navigation items except login
+    document.getElementById('rls-security-nav').style.display = 'none';
+    document.getElementById('auto-email-nav').style.display = 'none';
+    document.getElementById('logs-nav').style.display = 'none';
+    
+    // Show login function
+    switchFunction('login');
 }
 
 // Check system status
 async function checkStatus() {
     const statusContent = document.getElementById('status-content');
+    if (!statusContent) {
+        console.error('Status content element not found');
+        return;
+    }
+    
     statusContent.innerHTML = '<div class="spinner"></div> Checking system status...';
     
     try {
         const response = await fetch('/api/status');
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
         const data = await response.json();
         
-        const statusClass = data.status === 'healthy' ? 'status-healthy' : 'status-unhealthy';
-        const statusIcon = data.status === 'healthy' ? 'fas fa-check-circle' : 'fas fa-exclamation-triangle';
+        const statusClass = data.status === 'healthy' ? 'status-healthy' : 
+                           data.status === 'warning' ? 'status-warning' : 'status-unhealthy';
+        const statusIcon = data.status === 'healthy' ? 'fas fa-check-circle' : 
+                          data.status === 'warning' ? 'fas fa-exclamation-triangle' : 'fas fa-times-circle';
+        
+        let detailsHtml = '';
+        if (data.details) {
+            detailsHtml = '<div class="status-details" style="margin-top: 10px; font-size: 0.9em;">';
+            if (data.details.powerbi_message) {
+                detailsHtml += `<div><i class="fas fa-check"></i> ${data.details.powerbi_message}</div>`;
+            }
+            if (data.details.powerbi_error) {
+                detailsHtml += `<div><i class="fas fa-times"></i> Power BI: ${data.details.powerbi_error}</div>`;
+            }
+            if (data.details.security_records !== undefined) {
+                detailsHtml += `<div><i class="fas fa-database"></i> Security: ${data.details.security_records} records</div>`;
+            }
+            if (data.details.rls_records !== undefined) {
+                detailsHtml += `<div><i class="fas fa-database"></i> RLS: ${data.details.rls_records} records</div>`;
+            }
+            detailsHtml += '</div>';
+        }
         
         statusContent.innerHTML = `
-            <span style="color: white; font-weight: 600;">System Status:</span>
-            <div class="status-indicator ${statusClass}" style="display: inline-block; margin: 0 10px;">
-                <i class="${statusIcon}"></i>
-                ${data.status.toUpperCase()}
+            <div style="margin-bottom: 10px;">
+                <span style="color: white; font-weight: 600;">System Status:</span>
+                <div class="status-indicator ${statusClass}" style="display: inline-block; margin: 0 10px;">
+                    <i class="${statusIcon}"></i>
+                    ${data.status.toUpperCase()}
+                </div>
             </div>
-            <span style="color: white;">
-                ${data.message} | Config Loaded: ${data.config_loaded ? 'Yes' : 'No'}
-            </span>
+            <div style="color: white; margin-bottom: 5px;">
+                ${data.message}
+            </div>
+            <div style="color: #ccc; font-size: 0.9em;">
+                Config File: ${data.config_file_exists ? '✓ Found' : '✗ Missing'} | 
+                Config Loaded: ${data.config_loaded ? '✓ Yes' : '✗ No'} | 
+                Power BI Service: ${data.powerbi_service === 'healthy' ? '✓ OK' : '✗ Failed'}
+            </div>
+            ${detailsHtml}
         `;
     } catch (error) {
         statusContent.innerHTML = `
@@ -78,11 +178,47 @@ async function checkStatus() {
 // Load configuration
 async function loadConfig() {
     const configContent = document.getElementById('config-content');
+    if (!configContent) {
+        console.error('Config content element not found');
+        return;
+    }
+    
     configContent.innerHTML = '<div class="spinner"></div> Loading configuration...';
     
     try {
         const response = await fetch('/api/config');
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
         const data = await response.json();
+        
+        // Get current session info for uploaded file
+        let uploadedFileInfo = '';
+        try {
+            const sessionResponse = await fetch('/api/session/current');
+            if (sessionResponse.ok) {
+                const sessionData = await sessionResponse.json();
+                if (sessionData.success && sessionData.session_info.uploaded_file) {
+                    const uploadTime = new Date(sessionData.session_info.uploaded_file.upload_time * 1000).toLocaleString();
+                    uploadedFileInfo = `
+                        <div class="config-item">
+                            <span class="config-label">Uploaded File:</span>
+                            <span class="config-value">${sessionData.session_info.uploaded_file.filename}</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">Uploaded By:</span>
+                            <span class="config-value">${sessionData.session_info.uploaded_file.upload_user}</span>
+                        </div>
+                        <div class="config-item">
+                            <span class="config-label">Upload Time:</span>
+                            <span class="config-value">${uploadTime}</span>
+                        </div>
+                    `;
+                }
+            }
+        } catch (sessionError) {
+            console.warn('Could not load session info:', sessionError);
+        }
         
         configContent.innerHTML = `
             <div class="config-item">
@@ -105,6 +241,7 @@ async function loadConfig() {
                 <span class="config-label">RLS Records:</span>
                 <span class="config-value">${data.rls_records}</span>
             </div>
+            ${uploadedFileInfo}
         `;
     } catch (error) {
         configContent.innerHTML = `
@@ -150,13 +287,27 @@ function clearLoginForm() {
 
 // Logout function
 function logout() {
-    // Clear stored credentials
+    // Call logout API
+    fetch('/api/session/logout', {
+        method: 'POST'
+    }).catch(error => {
+        console.error('Logout API error:', error);
+    });
+    
+    // Clear stored credentials and session
     currentCredentials = null;
-    updateLoginStatus();
+    currentSessionId = null;
+    
+    // Clear localStorage
+    localStorage.removeItem('rls_security_session');
+    localStorage.removeItem('rls_security_credentials');
     
     // Clear any results
     const loginResult = document.getElementById('login-result');
     const processResult = document.getElementById('process-result');
+    
+    // Reload config to clear uploaded file info
+    loadConfig();
     const resultsContent = document.getElementById('results-content');
     
     if (loginResult) {
@@ -175,7 +326,72 @@ function logout() {
     
     // Show notification
     showNotification('Logged out successfully', 'info');
+    
+    // Show login page
+    showLoginPage();
 }
+
+// Session management functions
+function saveSessionToStorage() {
+    if (currentSessionId) {
+        localStorage.setItem('rls_security_session', currentSessionId);
+    }
+    if (currentCredentials) {
+        localStorage.setItem('rls_security_credentials', JSON.stringify(currentCredentials));
+    }
+}
+
+async function restoreSessionFromStorage() {
+    const sessionId = localStorage.getItem('rls_security_session');
+    
+    if (!sessionId) {
+        return false;
+    }
+    
+    try {
+        const response = await fetch('/api/session/restore', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ session_id: sessionId })
+        });
+        
+        if (!response.ok) {
+            // Session expired or invalid, clear storage
+            localStorage.removeItem('rls_security_session');
+            localStorage.removeItem('rls_security_credentials');
+            return false;
+        }
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            currentSessionId = data.session_id;
+            currentCredentials = data.session_info ? {
+                server_url: data.session_info.server_url,
+                username: data.session_info.user,
+                password: '' // Don't restore password for security
+            } : null;
+            
+            updateLoginStatus();
+            return true;
+        } else {
+            // Session restore failed, clear storage
+            localStorage.removeItem('rls_security_session');
+            localStorage.removeItem('rls_security_credentials');
+            return false;
+        }
+    } catch (error) {
+        console.error('Session restore error:', error);
+        // Clear storage on any error
+        localStorage.removeItem('rls_security_session');
+        localStorage.removeItem('rls_security_credentials');
+        return false;
+    }
+}
+
+
 
 // Show login form (for changing credentials)
 function showLoginForm() {
@@ -196,6 +412,10 @@ function updateLoginStatus() {
     const loginFormSection = document.getElementById('login-form-section');
     const loggedInSection = document.getElementById('logged-in-section');
     const currentCredentialsDiv = document.getElementById('current-credentials');
+    
+    if (!loginFormSection || !loggedInSection || !currentCredentialsDiv) {
+        return;
+    }
     
     if (currentCredentials) {
         // Hide login form, show logged in status
@@ -264,12 +484,18 @@ async function testLogin(credentials = null) {
                 ${data.message}
             `;
             
-            // Store credentials for future use
+            // Store credentials and session for future use
             currentCredentials = loginData;
-            updateLoginStatus();
+            currentSessionId = data.session_id;
+            
+            // Save session to localStorage
+            saveSessionToStorage();
             
             // Show success notification
             showNotification('Login successful!', 'success');
+            
+            // Show authenticated content
+            showAuthenticatedContent();
         } else {
             loginResult.className = 'result-box error';
             loginResult.innerHTML = `
@@ -308,14 +534,8 @@ async function processReports() {
     
     // Check if user is logged in
     if (!currentCredentials) {
-        processResult.innerHTML = `
-            <div class="result-box error">
-                <i class="fas fa-times-circle"></i>
-                Please login first before processing reports.
-            </div>
-        `;
-        processResult.style.display = 'block';
-        showNotification('Please login first', 'error');
+        showNotification('Please login first to process reports', 'warning');
+        switchFunction('login');
         return;
     }
     
@@ -347,12 +567,18 @@ async function processReports() {
                 <div class="result-box ${resultClass}">
                     <i class="${resultIcon}"></i>
                     ${data.message}
+                    <br><small>Record ID: ${data.record_id}</small>
                 </div>
             `;
             
             // Store results for display
             currentResults = data.details || [];
             displayResults();
+            
+            // Refresh processing history
+            loadProcessingHistory();
+            
+            showNotification('Processing completed successfully!', 'success');
             
         } else {
             processResult.innerHTML = `
@@ -1049,4 +1275,319 @@ function initializeAutoEmail() {
     setupReportForm();
     loadReportConfigs();
     loadExecutionHistory();
-} 
+}
+
+// ===== LOGS FUNCTIONS =====
+
+function initializeLogs() {
+    loadLogFiles();
+}
+
+async function loadLogFiles() {
+    const logFilesList = document.getElementById('log-files-list');
+    const logFileSelector = document.getElementById('log-file-selector');
+    
+    try {
+        const response = await fetch('/api/logs/files');
+        const data = await response.json();
+        
+        if (data.success) {
+            // Update log files list
+            let filesHtml = '<div class="log-files-grid">';
+            data.log_files.forEach(file => {
+                filesHtml += `
+                    <div class="log-file-item" onclick="loadLogContent('${file.filename}', 100)">
+                        <div class="log-file-name">${file.filename}</div>
+                        <div class="log-file-info">
+                            <span class="log-file-size">${file.size_mb} MB</span>
+                            <span class="log-file-date">${new Date(file.modified).toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            filesHtml += '</div>';
+            logFilesList.innerHTML = filesHtml;
+            
+            // Update selector
+            logFileSelector.innerHTML = '<option value="">Select a log file...</option>';
+            data.log_files.forEach(file => {
+                logFileSelector.innerHTML += `<option value="${file.filename}">${file.filename}</option>`;
+            });
+        } else {
+            logFilesList.innerHTML = '<p class="text-muted">No log files found.</p>';
+        }
+    } catch (error) {
+        logFilesList.innerHTML = `<p class="text-error">Error loading log files: ${error.message}</p>`;
+    }
+}
+
+async function loadLogContent(filename, lines = 100) {
+    const logContent = document.getElementById('log-content');
+    logContent.innerHTML = '<div class="spinner"></div> Loading log content...';
+    
+    try {
+        const response = await fetch(`/api/logs/content/${filename}?lines=${lines}`);
+        const data = await response.json();
+        
+        if (data.success) {
+            let contentHtml = `
+                <div class="log-header">
+                    <h4>${data.filename} (Last ${data.lines} lines)</h4>
+                    <button onclick="loadLogContent('${filename}', ${lines + 100})" class="btn btn-sm btn-secondary">
+                        <i class="fas fa-plus"></i> Load More
+                    </button>
+                </div>
+                <div class="log-body">
+            `;
+            
+            data.content.forEach(line => {
+                // Highlight different log levels
+                let lineClass = 'log-line';
+                if (line.includes('ERROR') || line.includes('❌')) {
+                    lineClass += ' log-error';
+                } else if (line.includes('WARNING') || line.includes('⚠️')) {
+                    lineClass += ' log-warning';
+                } else if (line.includes('SUCCESS') || line.includes('✅')) {
+                    lineClass += ' log-success';
+                }
+                
+                contentHtml += `<div class="${lineClass}">${line}</div>`;
+            });
+            
+            contentHtml += '</div>';
+            logContent.innerHTML = contentHtml;
+        } else {
+            logContent.innerHTML = '<p class="text-error">Failed to load log content.</p>';
+        }
+    } catch (error) {
+        logContent.innerHTML = `<p class="text-error">Error loading log content: ${error.message}</p>`;
+    }
+}
+
+async function showActivityLogs() {
+    await loadLogContent('activity.log', 100);
+}
+
+async function showErrorLogs() {
+    await loadLogContent('errors.log', 100);
+}
+
+function loadSelectedLog() {
+    const filename = document.getElementById('log-file-selector').value;
+    const lines = parseInt(document.getElementById('log-lines').value) || 100;
+    
+    if (filename) {
+        loadLogContent(filename, lines);
+    }
+}
+
+// ===== PROCESSING HISTORY FUNCTIONS =====
+
+async function loadProcessingHistory() {
+    const historyContainer = document.getElementById('processing-history');
+    const modeFilter = document.getElementById('history-mode-filter').value;
+    
+    try {
+        const url = modeFilter ? 
+            `/api/processing/history?mode=${modeFilter}` : 
+            '/api/processing/history';
+        
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        if (data.success) {
+            if (data.history && data.history.length > 0) {
+                let historyHtml = `
+                    <div class="history-table">
+                        <div class="history-table-header">
+                            <div class="history-col-mode">Mode</div>
+                            <div class="history-col-status">Status</div>
+                            <div class="history-col-time">Start Time</div>
+                            <div class="history-col-user">User</div>
+                            <div class="history-col-results">Results</div>
+                            <div class="history-col-actions">Actions</div>
+                        </div>
+                `;
+                data.history.forEach(record => {
+                    const startDate = new Date(record.start_datetime).toLocaleString();
+                    const statusClass = record.status === 'completed' ? 'success' : 'warning';
+                    const statusIcon = record.status === 'completed' ? 'fas fa-check-circle' : 'fas fa-exclamation-triangle';
+                    
+                    historyHtml += `
+                        <div class="history-table-row">
+                            <div class="history-col-mode">
+                                <span class="history-mode ${record.mode}">${record.mode.toUpperCase()}</span>
+                            </div>
+                            <div class="history-col-status">
+                                <span class="history-status ${statusClass}">
+                                    <i class="${statusIcon}"></i> ${record.status}
+                                </span>
+                            </div>
+                            <div class="history-col-time">${startDate}</div>
+                            <div class="history-col-user">${record.user}</div>
+                            <div class="history-col-results">${record.success_count} success, ${record.error_count} errors</div>
+                            <div class="history-col-actions">
+                                <button onclick="viewProcessingLog('${record.id}')" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-eye"></i> View Log
+                                </button>
+                                <button onclick="deleteProcessingRecord('${record.id}')" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                historyHtml += '</div>';
+                historyContainer.innerHTML = historyHtml;
+            } else {
+                historyContainer.innerHTML = '<p class="text-muted">No processing history found.</p>';
+            }
+        } else {
+            historyContainer.innerHTML = '<p class="text-error">Failed to load processing history.</p>';
+        }
+    } catch (error) {
+        historyContainer.innerHTML = `<p class="text-error">Error loading history: ${error.message}</p>`;
+    }
+}
+
+async function viewProcessingLog(recordId) {
+    try {
+        const response = await fetch(`/api/processing/history/${recordId}`);
+        const data = await response.json();
+        
+        if (data.success) {
+            const record = data.record;
+            const startDate = new Date(record.start_datetime).toLocaleString();
+            
+            let logHtml = `
+                <div class="processing-log-modal">
+                    <div class="modal-header">
+                        <h3>Processing Log - ${record.mode.toUpperCase()}</h3>
+                        <button onclick="closeProcessingLog()" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="log-info">
+                            <div><strong>Start Time:</strong> ${startDate}</div>
+                            <div><strong>User:</strong> ${record.user}</div>
+                            <div><strong>Status:</strong> ${record.status}</div>
+                            <div><strong>Results:</strong> ${record.success_count} success, ${record.error_count} errors</div>
+                        </div>
+                        <div class="log-content">
+                            <h4>Processing Log:</h4>
+                            <div class="log-lines">
+            `;
+            
+            record.processing_log.forEach(logLine => {
+                const lineClass = logLine.startsWith('✓') ? 'log-success' : 
+                                logLine.startsWith('✗') ? 'log-error' : 'log-info';
+                logHtml += `<div class="log-line ${lineClass}">${logLine}</div>`;
+            });
+            
+            logHtml += `
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Show modal
+            showModal(logHtml);
+        } else {
+            showNotification('Failed to load processing log', 'error');
+        }
+    } catch (error) {
+        showNotification(`Error loading log: ${error.message}`, 'error');
+    }
+}
+
+async function deleteProcessingRecord(recordId) {
+    if (!confirm('Are you sure you want to delete this processing record?')) {
+        return;
+    }
+    
+    try {
+        const response = await fetch(`/api/processing/history/${recordId}`, {
+            method: 'DELETE'
+        });
+        const data = await response.json();
+        
+        if (data.success) {
+            showNotification('Processing record deleted successfully', 'success');
+            loadProcessingHistory();
+        } else {
+            showNotification('Failed to delete processing record', 'error');
+        }
+    } catch (error) {
+        showNotification(`Error deleting record: ${error.message}`, 'error');
+    }
+}
+
+async function clearHistory() {
+    const modeFilter = document.getElementById('history-mode-filter').value;
+    const message = modeFilter ? 
+        `Are you sure you want to clear all ${modeFilter} processing history?` :
+        'Are you sure you want to clear all processing history?';
+    
+    if (!confirm(message)) {
+        return;
+    }
+    
+    try {
+        const url = modeFilter ? 
+            `/api/processing/history?mode=${modeFilter}` : 
+            '/api/processing/history';
+        
+        const response = await fetch(url, {
+            method: 'DELETE'
+        });
+        const data = await response.json();
+        
+        if (data.success) {
+            showNotification('Processing history cleared successfully', 'success');
+            loadProcessingHistory();
+        } else {
+            showNotification('Failed to clear processing history', 'error');
+        }
+    } catch (error) {
+        showNotification(`Error clearing history: ${error.message}`, 'error');
+    }
+}
+
+function filterHistory() {
+    loadProcessingHistory();
+}
+
+function showModal(content) {
+    // Create modal overlay
+    const modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    modal.innerHTML = `
+        <div class="modal-content">
+            ${content}
+        </div>
+    `;
+    
+    // Add close functionality
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+    
+    document.body.appendChild(modal);
+}
+
+function closeModal() {
+    const modal = document.querySelector('.modal-overlay');
+    if (modal) {
+        modal.remove();
+    }
+}
+
+function closeProcessingLog() {
+    closeModal();
+}
+
+ 

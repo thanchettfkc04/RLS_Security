@@ -16,18 +16,83 @@
 
         <!-- Navigation Menu -->
         <nav class="nav-menu">
-            <a href="#" class="nav-item active" onclick="switchFunction('rls-security')">
+            <a href="#" class="nav-item active" onclick="switchFunction('login')">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login</span>
+            </a>
+            <a href="#" class="nav-item" onclick="switchFunction('rls-security')" id="rls-security-nav" style="display: none;">
                 <i class="fas fa-shield-alt"></i>
                 <span>PBI RLS Security</span>
             </a>
-            <a href="#" class="nav-item" onclick="switchFunction('auto-email')">
+            <a href="#" class="nav-item" onclick="switchFunction('auto-email')" id="auto-email-nav" style="display: none;">
                 <i class="fas fa-envelope"></i>
                 <span>PBI Auto Send Email</span>
             </a>
+            <a href="#" class="nav-item" onclick="switchFunction('logs')" id="logs-nav" style="display: none;">
+                <i class="fas fa-file-alt"></i>
+                <span>System Logs</span>
+            </a>
         </nav>
 
+        <!-- Login Function -->
+        <div id="login-function" class="function-content">
+            <div class="card">
+                <h2><i class="fas fa-sign-in-alt"></i> Login Required</h2>
+                <p>Please login to access the RLS Security Management system</p>
+                
+                <div id="login-section">
+                    <div id="login-form-section">
+                        <h3><i class="fas fa-sign-in-alt"></i> Login Configuration</h3>
+                        <form id="login-form" class="login-form">
+                            <div class="form-group">
+                                <label for="server-url">Report Server URL:</label>
+                                <input type="url" id="server-url" name="server_url" required 
+                                       placeholder="https://your-server/reports" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="username">Username:</label>
+                                <input type="text" id="username" name="username" required 
+                                       placeholder="domain\username" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">Password:</label>
+                                <input type="password" id="password" name="password" required 
+                                       placeholder="Enter your password" class="form-input">
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-sign-in-alt"></i> Login
+                                </button>
+                                <button type="button" onclick="clearLoginForm()" class="btn btn-secondary">
+                                    <i class="fas fa-eraser"></i> Clear
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="login-result" class="result-box"></div>
+                    </div>
+                    
+                    <div id="logged-in-section" class="logged-in-section" style="display: none;">
+                        <h3><i class="fas fa-user-check"></i> Login Status</h3>
+                        <div id="current-credentials"></div>
+                        <div class="logout-actions">
+                            <button onclick="logout()" class="btn btn-danger">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                            <button onclick="showLoginForm()" class="btn btn-secondary">
+                                <i class="fas fa-edit"></i> Change Credentials
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- RLS Security Function -->
-        <div id="rls-security-function" class="function-content">
+        <div id="rls-security-function" class="function-content" style="display: none;">
 
         <div class="status-section">
             <div class="status-card">
@@ -76,56 +141,7 @@
                 </div>
             </div>
 
-            <div class="card" id="login-card">
-                <div id="login-form-section">
-                    <h2><i class="fas fa-sign-in-alt"></i> Login Configuration</h2>
-                    <p>Enter your Power BI Report Server credentials</p>
-                    
-                    <form id="login-form" class="login-form">
-                        <div class="form-group">
-                            <label for="server-url">Report Server URL:</label>
-                            <input type="url" id="server-url" name="server_url" required 
-                                   placeholder="https://your-server/reports" class="form-input">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="username">Username:</label>
-                            <input type="text" id="username" name="username" required 
-                                   placeholder="domain\username" class="form-input">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="password">Password:</label>
-                            <input type="password" id="password" name="password" required 
-                                   placeholder="Enter your password" class="form-input">
-                        </div>
-                        
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-sign-in-alt"></i> Login & Test Connection
-                            </button>
-                            <button type="button" onclick="clearLoginForm()" class="btn btn-secondary">
-                                <i class="fas fa-eraser"></i> Clear
-                            </button>
-                        </div>
-                    </form>
-                    
-                    <div id="login-result" class="result-box"></div>
-                </div>
-                
-                <div id="logged-in-section" class="logged-in-section" style="display: none;">
-                    <h2><i class="fas fa-user-check"></i> Login Status</h2>
-                    <div id="current-credentials"></div>
-                    <div class="logout-actions">
-                        <button onclick="logout()" class="btn btn-danger">
-                            <i class="fas fa-sign-out-alt"></i> Logout
-                        </button>
-                        <button onclick="showLoginForm()" class="btn btn-secondary">
-                            <i class="fas fa-edit"></i> Change Credentials
-                        </button>
-                    </div>
-                </div>
-            </div>
+
 
             <div class="card">
                 <h2><i class="fas fa-play"></i> Process Reports</h2>
@@ -154,7 +170,29 @@
 
         <div class="results-section">
             <div class="card">
-                <h2><i class="fas fa-list"></i> Processing Results</h2>
+                <h2><i class="fas fa-history"></i> Processing History</h2>
+                <div class="history-controls">
+                    <button onclick="loadProcessingHistory()" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh History
+                    </button>
+                    <select id="history-mode-filter" onchange="filterHistory()" class="form-select">
+                        <option value="">All Modes</option>
+                        <option value="security">Security Only</option>
+                        <option value="rls">RLS Only</option>
+                    </select>
+                    <button onclick="clearHistory()" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Clear History
+                    </button>
+                </div>
+                <div id="processing-history">
+                    <p class="text-muted">Loading processing history...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="card">
+                <h2><i class="fas fa-list"></i> Current Processing Results</h2>
                 <div id="results-content">
                     <p class="text-muted">No results yet. Start processing to see results here.</p>
                 </div>
@@ -344,6 +382,52 @@
                 
                 <div id="execution-history-content">
                     <p class="text-muted">No execution history available.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Function -->
+        <div id="logs-function" class="function-content" style="display: none;">
+            <div class="card">
+                <h2><i class="fas fa-file-alt"></i> System Logs</h2>
+                <p>View and manage system logs for monitoring and debugging</p>
+                
+                <div class="logs-section">
+                    <div class="logs-controls">
+                        <button onclick="loadLogFiles()" class="btn btn-secondary">
+                            <i class="fas fa-sync-alt"></i> Refresh Log Files
+                        </button>
+                        <button onclick="showActivityLogs()" class="btn btn-primary">
+                            <i class="fas fa-list"></i> Activity Logs
+                        </button>
+                        <button onclick="showErrorLogs()" class="btn btn-danger">
+                            <i class="fas fa-exclamation-triangle"></i> Error Logs
+                        </button>
+                    </div>
+                    
+                    <div id="logs-content">
+                        <div class="logs-files-section">
+                            <h3><i class="fas fa-folder"></i> Available Log Files</h3>
+                            <div id="log-files-list">Loading log files...</div>
+                        </div>
+                        
+                        <div class="logs-viewer-section">
+                            <h3><i class="fas fa-eye"></i> Log Viewer</h3>
+                            <div class="log-viewer-controls">
+                                <select id="log-file-selector" onchange="loadSelectedLog()">
+                                    <option value="">Select a log file...</option>
+                                </select>
+                                <input type="number" id="log-lines" value="100" min="10" max="1000" 
+                                       placeholder="Number of lines" style="width: 120px;">
+                                <button onclick="loadSelectedLog()" class="btn btn-secondary">
+                                    <i class="fas fa-search"></i> Load
+                                </button>
+                            </div>
+                            <div id="log-content" class="log-content">
+                                <p>Select a log file to view its content</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

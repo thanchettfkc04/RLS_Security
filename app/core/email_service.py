@@ -15,10 +15,12 @@ logger = logging.getLogger(__name__)
 
 class EmailService:
     def __init__(self):
-        self.config_file = "email_config.json"
-        self.reports_file = "email_reports.json"
-        self.history_file = "email_history.json"
-        self.screenshot_dir = "screenshots"
+        # Use absolute paths for better Linux compatibility
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+        self.config_file = os.path.join(base_dir, "email_config.json")
+        self.reports_file = os.path.join(base_dir, "email_reports.json")
+        self.history_file = os.path.join(base_dir, "email_history.json")
+        self.screenshot_dir = os.path.join(base_dir, "screenshots")
         
         # Create directories if they don't exist
         os.makedirs(self.screenshot_dir, exist_ok=True)

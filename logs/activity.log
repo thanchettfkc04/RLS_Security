@@ -1,0 +1,47 @@
+{"timestamp": "2025-08-04T03:38:34.323692", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "qE62Xslr...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:38:45.433185", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "aUaxIkCI...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:49:39.516511", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "GZL2kIaW...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:53:15.171793", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "OiKbBp8X...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:53:26.675885", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "6CUiqWQ9...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:53:29.007189", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "UNPbi6gh...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:53:30.177571", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "AUClq8Iz...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:58:03.047497", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "73w7PNy7...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:58:10.799603", "activity_type": "session_deleted", "user": "lpb\\hungnv17", "action": "logout", "details": {"session_id": "73w7PNy7..."}}
+{"timestamp": "2025-08-04T03:58:39.938943", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "nWAlWTJp...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:58:40.079407", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "59L8LRMn...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:59:03.110252", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "HZa6lKRH...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T03:59:03.322405", "activity_type": "security_operation", "user": "system", "action": "start_security_assignment", "details": {"report_name": "TEST_ROBOTIC_KHDN", "item_id": "60f888d7-a8e3-475f-8191-52f604795182"}}
+{"timestamp": "2025-08-04T03:59:06.536508", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "DyO2PVTS...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:14:39.120296", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "WY5qSvXL...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:14:52.314743", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "kd3Du3eq...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:14:52.515555", "activity_type": "security_operation", "user": "system", "action": "start_security_assignment", "details": {"report_name": "TEST_ROBOTIC_KHDN", "item_id": "60f888d7-a8e3-475f-8191-52f604795182"}}
+{"timestamp": "2025-08-04T04:14:52.775890", "activity_type": "processing_completed", "user": "lpb\\hungnv17", "action": "process_security", "details": {"record_id": "proc_1754280892_security", "success_count": 1, "error_count": 0, "total_count": 1}}
+{"timestamp": "2025-08-04T04:15:06.978012", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "mecm9wNR...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:15:07.404244", "activity_type": "processing_completed", "user": "lpb\\hungnv17", "action": "process_rls", "details": {"record_id": "proc_1754280906_rls", "success_count": 1, "error_count": 0, "total_count": 1}}
+{"timestamp": "2025-08-04T04:15:10.752373", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "N49u4PVR...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:15:10.985521", "activity_type": "security_operation", "user": "system", "action": "start_security_assignment", "details": {"report_name": "TEST_ROBOTIC_KHDN", "item_id": "60f888d7-a8e3-475f-8191-52f604795182"}}
+{"timestamp": "2025-08-04T04:15:11.256882", "activity_type": "processing_completed", "user": "lpb\\hungnv17", "action": "process_security", "details": {"record_id": "proc_1754280910_security", "success_count": 1, "error_count": 0, "total_count": 1}}
+{"timestamp": "2025-08-04T04:40:33.915153", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "sTDc4WIm...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:40:40.158158", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "eWb4XZU0...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:40:40.381846", "activity_type": "security_operation", "user": "system", "action": "start_security_assignment", "details": {"report_name": "TEST_ROBOTIC_KHDN", "item_id": "60f888d7-a8e3-475f-8191-52f604795182"}}
+{"timestamp": "2025-08-04T04:40:40.660691", "activity_type": "processing_completed", "user": "lpb\\hungnv17", "action": "process_security", "details": {"record_id": "proc_1754282440_security", "success_count": 1, "error_count": 0, "total_count": 1}}
+{"timestamp": "2025-08-04T04:58:45.157588", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "CI4vvObe...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:58:51.992102", "activity_type": "processing_history_cleared", "user": "web_interface", "action": "clear_all_history", "details": {}}
+{"timestamp": "2025-08-04T04:59:01.719519", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "68F6tO0w...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:59:03.980698", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "qry-ZMGT...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T04:59:04.218848", "activity_type": "security_operation", "user": "system", "action": "start_security_assignment", "details": {"report_name": "TEST_ROBOTIC_KHDN", "item_id": "60f888d7-a8e3-475f-8191-52f604795182"}}
+{"timestamp": "2025-08-04T04:59:04.468314", "activity_type": "processing_completed", "user": "lpb\\hungnv17", "action": "process_security", "details": {"record_id": "proc_1754283543_security", "success_count": 1, "error_count": 0, "total_count": 1}}
+{"timestamp": "2025-08-04T06:51:49.833311", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "kynsAepl...", "timeout_hours": 8}}
+{"timestamp": "2025-08-04T06:59:35.361567", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "g2MuyqnD...", "timeout_hours": 1}}
+{"timestamp": "2025-08-04T06:59:35.570857", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "wbs4M10U...", "timeout_hours": 1}}
+{"timestamp": "2025-08-04T06:59:43.454877", "activity_type": "file_uploaded", "user": "lpb\\hungnv17", "action": "upload_file", "details": {"filename": "PBI_CONFIG.xlsx", "session_id": "wbs4M10U..."}}
+{"timestamp": "2025-08-04T07:00:15.231360", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "fIkvjYei...", "timeout_hours": 1}}
+{"timestamp": "2025-08-04T07:00:20.974511", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "xhoS6ALB...", "timeout_hours": 1}}
+{"timestamp": "2025-08-04T07:01:23.976695", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "Hvndnwsl...", "timeout_hours": 1}}
+{"timestamp": "2025-08-04T07:11:50.605761", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "YYXM04q_...", "timeout_hours": 1}}
+{"timestamp": "2025-08-04T07:12:00.373503", "activity_type": "file_uploaded", "user": "lpb\\hungnv17", "action": "upload_file", "details": {"filename": "PBI_CONFIG.xlsx", "session_id": "YYXM04q_..."}}
+{"timestamp": "2025-08-04T07:12:19.753213", "activity_type": "processing_record_deleted", "user": "web_interface", "action": "delete_record", "details": {"record_id": "proc_1754283543_security"}}
+{"timestamp": "2025-08-04T07:12:23.141927", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "WGT3AzE9...", "timeout_hours": 1}}
+{"timestamp": "2025-08-04T07:12:23.598315", "activity_type": "processing_completed", "user": "lpb\\hungnv17", "action": "process_rls", "details": {"record_id": "proc_1754291543_rls", "success_count": 1, "error_count": 0, "total_count": 1}}
+{"timestamp": "2025-08-04T07:27:22.783451", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "gnLmyyXq...", "timeout_hours": 1}}
+{"timestamp": "2025-08-04T07:30:29.070726", "activity_type": "session_created", "user": "lpb\\hungnv17", "action": "login", "details": {"session_id": "OPBRiyOx...", "timeout_hours": 1}}
